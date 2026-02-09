@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentino klausimas ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("pimpaciukas.jpg") center / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(6px);
+            padding: 55px 70px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+            animation: fadeIn 1s ease;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #e63946;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 21px;
+            color: #444;
+            margin-bottom: 45px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 16px 42px;
+            font-size: 18px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        #yes {
+            background: #e63946;
+            color: white;
+        }
+
+        #no {
+            background: #adb5bd;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.12);
+        }
+
+        /* FEJERVERKAI */
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explode 1.2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            from { transform: scale(0); opacity: 1; }
+            to   { transform: scale(20); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Ieva ❤️</h1>
+    <p>Ar tu nori būti mano Valentinas? 🤓</p>
+
+    <div class="buttons">
+        <button id="yes">Taip ❤️</button>
+        <button id="no">Ne 🫣</button>
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn  = document.getElementById("no");
+
+    let noClicks = 0;
+    const noTexts = [
+        "Ne 🫣",
+        "Ar tikrai? 🫣",
+        "Tikrai tikrai? 🫣",
+        "Nu gal dar pagalvok… 🫣",
+        "Paskutinis šansas… 🫣"
+    ];
+
+    noBtn.addEventListener("click", () => {
+        noClicks++;
+        const scale = Math.max(0.45, 1 - noClicks * 0.15);
+        noBtn.style.transform = `scale(${scale})`;
+        if (noClicks < noTexts.length) {
+            noBtn.textContent = noTexts[noClicks];
+        }
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="
+                height: 100vh;
+                width: 100vw;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                background:
+                    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                    url('pimpaciukas.jpg') center / cover no-repeat;
+                text-align: center;
+                overflow: hidden;
+            ">
+                <h1 style="font-size: 56px; color: white;">
+                    YESSS ❤️
+                </h1>
+            </div>
+        `;
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createFirework, i * 140);
+        }
+    });
+
+    function createFirework() {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = Math.random() * window.innerWidth + "px";
+        fw.style.top  = Math.random() * window.innerHeight + "px";
+        fw.style.boxShadow = `
+            0 -20px #ff4d6d,
+            14px -14px #ffd166,
+            20px 0 #4cc9f0,
+            14px 14px #c77dff,
+            0 20px #ffb703,
+            -14px 14px #ff006e,
+            -20px 0 #80ffdb,
+            -14px -14px #ff8fab
+        `;
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1200);
+    }
+</script>
+
+</body>
+</html>
